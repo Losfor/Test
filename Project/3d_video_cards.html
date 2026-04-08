@@ -1,0 +1,206 @@
+
+<style>
+  .scene { perspective: 1100px; }
+  .card-3d {
+    position: relative;
+    transform-style: preserve-3d;
+    transform: rotateX(0deg) rotateY(0deg) translateZ(0);
+    transition: transform 0.08s ease-out, box-shadow 0.08s ease-out;
+    cursor: pointer;
+    border-radius: 20px;
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    overflow: hidden;
+    will-change: transform;
+  }
+  .card-shine {
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    opacity: 0;
+    transition: opacity 0.15s;
+    pointer-events: none;
+    z-index: 10;
+    background: radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,0.22) 0%, transparent 60%);
+  }
+  .card-3d:hover .card-shine { opacity: 1; }
+  .video-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: #111;
+    overflow: hidden;
+  }
+  .video-wrap video {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .video-badge {
+    position: absolute;
+    top: 10px; left: 10px;
+    font-size: 11px; font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 20px;
+    z-index: 5;
+    letter-spacing: 0.04em;
+  }
+  .play-indicator {
+    position: absolute;
+    bottom: 10px; right: 10px;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.45);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 5;
+    transition: background 0.2s;
+  }
+  .play-indicator svg { width: 14px; height: 14px; }
+  .card-body { padding: 18px 20px 20px; }
+  .card-title { font-size: 16px; font-weight: 500; margin: 0 0 6px; color: var(--color-text-primary); }
+  .card-desc { font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; margin: 0 0 14px; }
+  .card-footer { display: flex; align-items: center; justify-content: space-between; }
+  .card-meta { font-size: 12px; color: var(--color-text-tertiary); }
+  .card-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 12px; font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 8px;
+    border: 0.5px solid var(--color-border-secondary);
+    background: transparent;
+    color: var(--color-text-primary);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .card-btn:hover { background: var(--color-background-secondary); }
+  .card-btn svg { width: 12px; height: 12px; }
+</style>
+
+<div style="padding: 2rem 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px;">
+
+  <div class="scene">
+    <div class="card-3d" id="c1">
+      <div class="card-shine" id="s1"></div>
+      <div class="video-wrap">
+        <video id="v1" muted loop playsinline autoplay
+          src="vid/vid1.mp4">
+        </video>
+        <span class="video-badge" style="background:#EEEDFE; color:#3C3489;">Design</span>
+        <div class="play-indicator" id="pi1">
+          <svg viewBox="0 0 24 24" fill="white"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">Abstract motion</h3>
+        <p class="card-desc">Fluid shapes and color transitions for modern brand storytelling.</p>
+        <div class="card-footer">
+          <span class="card-meta">2:34 · HD</span>
+          <button class="card-btn">
+            Watch
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scene">
+    <div class="card-3d" id="c2">
+      <div class="card-shine" id="s2"></div>
+      <div class="video-wrap">
+        <video id="v2" muted loop playsinline autoplay
+          src="https://cdn.pixabay.com/video/2024/04/16/207802_large.mp4">
+        </video>
+        <span class="video-badge" style="background:#E1F5EE; color:#085041;">Nature</span>
+        <div class="play-indicator" id="pi2">
+          <svg viewBox="0 0 24 24" fill="white"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">Living landscapes</h3>
+        <p class="card-desc">Breathtaking aerial footage of untouched natural environments worldwide.</p>
+        <div class="card-footer">
+          <span class="card-meta">4:12 · 4K</span>
+          <button class="card-btn">
+            Watch
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scene">
+    <div class="card-3d" id="c3">
+      <div class="card-shine" id="s3"></div>
+      <div class="video-wrap">
+        <video id="v3" muted loop playsinline autoplay
+          src="https://cdn.pixabay.com/video/2022/10/08/134165-758305480_large.mp4">
+        </video>
+        <span class="video-badge" style="background:#FAEEDA; color:#633806;">Urban</span>
+        <div class="play-indicator" id="pi3">
+          <svg viewBox="0 0 24 24" fill="white"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">City pulse</h3>
+        <p class="card-desc">Time-lapse sequences capturing the rhythm and energy of global cities.</p>
+        <div class="card-footer">
+          <span class="card-meta">3:48 · HD</span>
+          <button class="card-btn">
+            Watch
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const pauseIcon = `<svg viewBox="0 0 24 24" fill="white" width="14" height="14"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>`;
+  const playIcon = `<svg viewBox="0 0 24 24" fill="white" width="14" height="14"><polygon points="6,4 20,12 6,20"/></svg>`;
+
+  [1,2,3].forEach(i => {
+    const card = document.getElementById('c' + i);
+    const shine = document.getElementById('s' + i);
+    const video = document.getElementById('v' + i);
+    const pi = document.getElementById('pi' + i);
+    const MAX = 16;
+
+    video.play().catch(() => {});
+
+    pi.addEventListener('click', e => {
+      e.stopPropagation();
+      if (video.paused) { video.play(); pi.innerHTML = pauseIcon; }
+      else { video.pause(); pi.innerHTML = playIcon; }
+    });
+
+    video.addEventListener('play', () => { pi.innerHTML = pauseIcon; });
+    video.addEventListener('pause', () => { pi.innerHTML = playIcon; });
+
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      const cx = r.width / 2, cy = r.height / 2;
+      const rotY = ((x - cx) / cx) * MAX;
+      const rotX = -((y - cy) / cy) * MAX;
+      card.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg) translateZ(24px)`;
+      card.style.boxShadow = `${-rotY * 0.7}px ${rotX * 0.7}px 36px rgba(0,0,0,0.16)`;
+      shine.style.setProperty('--mx', Math.round((x / r.width) * 100) + '%');
+      shine.style.setProperty('--my', Math.round((y / r.height) * 100) + '%');
+    });
+
+    card.addEventListener('mouseleave', () => {
+      card.style.transition = 'transform 0.45s ease, box-shadow 0.45s ease';
+      card.style.transform = 'rotateX(0deg) rotateY(0deg) translateZ(0)';
+      card.style.boxShadow = 'none';
+      setTimeout(() => { card.style.transition = 'transform 0.08s ease-out, box-shadow 0.08s ease-out'; }, 450);
+    });
+
+    card.addEventListener('mouseenter', () => {
+      card.style.transition = 'transform 0.08s ease-out, box-shadow 0.08s ease-out';
+    });
+  });
+</script>
